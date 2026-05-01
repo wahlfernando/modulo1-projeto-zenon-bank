@@ -2,9 +2,6 @@ package br.com.zenon;
 
 import br.com.zenon.fraud.Transaction;
 import br.com.zenon.fraud.TransactionIngestor;
-import br.com.zenon.fraud.TransactionType;
-
-import java.math.BigDecimal;
 import java.util.List;
 
 public class Main {
