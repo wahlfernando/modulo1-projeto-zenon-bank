@@ -18,14 +18,15 @@ public class TransactionIngestor {
             br.readLine();
 
             while ((line = br.readLine()) != null && count < 1000) {
-
-                String[] fields = line.split(",");
-
-                int step = Integer.parseInt(fields[0]);
-                TransactionType type = TransactionType.valueOf(fields[1]);
-                Transaction transaction = getTransaction(fields, step, type);
-
-                transactions.add(transaction);
+                try {
+                    Transaction transaction = parseLine(line);
+                    transactions.add(transaction);
+                } catch (Exception e) {
+                    String errorMessage = e instanceof NumberFormatException
+                            ? "java.lang.NumberFormatException"
+                            : e.getMessage();
+                    System.err.println("Erro: " + line + " | " + errorMessage);
+                }
                 count++;
             }
 
@@ -36,7 +37,11 @@ public class TransactionIngestor {
         return transactions;
     }
 
-    private static Transaction getTransaction(String[] fields, int step, TransactionType type) {
+    private Transaction parseLine(String line) {
+        String[] fields = line.split(",", -1);
+
+        int step = Integer.parseInt(fields[0]);
+        TransactionType type = TransactionType.valueOf(fields[1]);
         BigDecimal amount = new BigDecimal(fields[2]);
 
         TransactionCustomer origin = new TransactionCustomer(
@@ -54,15 +59,6 @@ public class TransactionIngestor {
         boolean isFraud = fields[9].equals("1");
         boolean isFlaggedFraud = fields[10].equals("1");
 
-
-        return new Transaction(
-                step,
-                type,
-                amount,
-                origin,
-                recipient,
-                isFraud,
-                isFlaggedFraud
-        );
+        return new Transaction(step, type, amount, origin, recipient, isFraud, isFlaggedFraud);
     }
 }
