@@ -17,7 +17,7 @@ public class TransactionIngestor {
             int count = 0;
             br.readLine();
 
-            while ((line = br.readLine()) != null && count < 1000) {
+            while ((line = br.readLine()) != null && count < 50000) {
                 try {
                     Transaction transaction = parseLine(line);
                     transactions.add(transaction);
