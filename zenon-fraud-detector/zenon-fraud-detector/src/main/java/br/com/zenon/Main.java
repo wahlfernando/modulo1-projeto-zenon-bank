@@ -2,6 +2,8 @@ package br.com.zenon;
 
 import br.com.zenon.fraud.Transaction;
 import br.com.zenon.fraud.TransactionIngestor;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class Main {

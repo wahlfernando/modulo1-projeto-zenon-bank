@@ -1,6 +1,9 @@
 package br.com.zenon.fraud;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public record TransactionCustomer(
         String name,
